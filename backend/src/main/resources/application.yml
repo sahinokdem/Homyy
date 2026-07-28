@@ -1,0 +1,34 @@
+spring:
+  application:
+    name: homyy-backend
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/homyy}
+    username: ${SPRING_DATASOURCE_USERNAME:homyy}
+    password: ${SPRING_DATASOURCE_PASSWORD:homyy_secret}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: false
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 50MB
+
+server:
+  port: 8080
+  forward-headers-strategy: framework # <-- 1. YENİ EKLENEN KISIM (Cloudflare proxy başlıklarını okuması için)
+
+app:
+  jwt:
+    secret: ${APP_JWT_SECRET:degistir-bunu-cok-gizli-en-az-256-bitlik-bir-anahtar-olmalı}
+    expiration-ms: ${APP_JWT_EXPIRATION_MS:86400000}
+  storage:
+    location: ${APP_STORAGE_LOCATION:./uploads}
+  cors:
+    # <-- 2. GÜNCELLENEN KISIM: Canlı domainleri ekledik (virgüllerden sonra boşluk Bırakmadan!)
+    allowed-origins: ${APP_CORS_ALLOWED_ORIGINS:https://homyy.com.tr,http://homyy.com.tr,http://localhost:5173}
+  seed:
+    enabled: ${APP_SEED_ENABLED:true}
