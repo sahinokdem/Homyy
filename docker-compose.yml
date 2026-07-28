@@ -35,8 +35,6 @@ services:
       APP_SEED_ENABLED: "true"
     volumes:
       - homyy_uploads:/data/uploads
-    ports:
-      - "8080:8080"
 
   frontend:
     build: ./frontend
