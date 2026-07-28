@@ -31,7 +31,7 @@ services:
       APP_JWT_SECRET: ${JWT_SECRET:-degistir-bunu-cok-gizli-en-az-256-bitlik-bir-anahtar-olmali-1234}
       APP_JWT_EXPIRATION_MS: "86400000"
       APP_STORAGE_LOCATION: /data/uploads
-      APP_CORS_ALLOWED_ORIGINS: ${CORS_ORIGINS:-http://localhost:3000,http://localhost:5173}
+      APP_CORS_ALLOWED_ORIGINS: "https://homyy.com.tr,http://homyy.com.tr,https://www.homyy.com.tr,http://localhost:3000,http://localhost:5173"
       APP_SEED_ENABLED: "true"
     volumes:
       - homyy_uploads:/data/uploads
