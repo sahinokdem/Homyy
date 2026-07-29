@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Search, Home, Users, Sofa, LayoutGrid } from 'lucide-react';
+import { Helmet } from 'react-helmet-async';
 import toast from 'react-hot-toast';
 import api, { extractErrorMessage } from '../api/client.js';
 import ListingCard from '../components/ListingCard.jsx';
@@ -49,6 +50,11 @@ export default function HomePage() {
 
   return (
     <main className="mx-auto max-w-7xl px-4 sm:px-6">
+      <Helmet>
+        <title>Homyy - İYTE Öğrenci Ev ve Oda Arkadaşı Platformu</title>
+        <meta name="description" content="İYTE öğrencileri için kiralık ev, oda ve ev arkadaşı bulma platformu. Homyy ile güvenle ilan verin veya ev bulun." />
+      </Helmet>
+
       {/* Search bar */}
       <form onSubmit={submitSearch} className="mx-auto mt-6 flex max-w-xl items-center gap-2 rounded-full border border-line px-2 py-1.5 shadow-float transition focus-within:shadow-card">
         <input

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { Eye, MapPin, BedDouble, Ruler, Sofa, Star } from 'lucide-react';
+import { Helmet } from 'react-helmet-async';
 import toast from 'react-hot-toast';
 import api, { extractErrorMessage } from '../api/client.js';
 import { useAuth } from '../context/AuthContext.jsx';
@@ -56,6 +57,11 @@ export default function ListingDetailPage() {
 
   return (
     <main className="mx-auto max-w-5xl px-4 pb-32 sm:px-6 md:pb-16">
+      <Helmet>
+        <title>{`${listing.title} - Homyy`}</title>
+        <meta name="description" content={`${listing.district}, ${listing.city} konumunda ${listing.type === 'EV_ARKADASI' ? 'ev arkadaşı' : 'kiralık ev/oda'}. ${listing.description.substring(0, 150)}...`} />
+      </Helmet>
+
       <div className="pt-6">
         <span className="rounded-full bg-surface px-3 py-1 text-xs font-medium text-muted">
           {LISTING_TYPE_LABELS[listing.type]}
