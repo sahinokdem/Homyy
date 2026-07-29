@@ -7,8 +7,9 @@ import { useAuth } from '../context/AuthContext.jsx';
 
 export default function RegisterPage() {
   const [form, setForm] = useState({
-    fullName: '', email: '', password: '', role: 'OGRENCI', university: '', phone: '',
+    fullName: '', email: '', password: '', confirmPassword: '', role: 'OGRENCI', university: '', phone: '',
   });
+  const [acceptedTerms, setAcceptedTerms] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const { login } = useAuth();
   const navigate = useNavigate();
@@ -17,9 +18,14 @@ export default function RegisterPage() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (form.password !== form.confirmPassword) {
+      toast.error('Şifreler eşleşmiyor!');
+      return;
+    }
     setSubmitting(true);
     try {
-      const payload = { ...form, university: form.university || null, phone: form.phone || null };
+      const { confirmPassword, ...rest } = form;
+      const payload = { ...rest, university: form.university || null, phone: form.phone || null };
       const res = await api.post('/auth/register', payload);
       login(res.data.token, res.data.user);
       toast.success('Hesabın oluşturuldu. Homyy\'ye hoş geldin!');
@@ -77,10 +83,16 @@ export default function RegisterPage() {
                  placeholder="En az 6 karakter"
                  value={form.password} onChange={set('password')} />
         </div>
+        <div>
+          <label htmlFor="confirmPassword" className="label">Şifre (Tekrar)</label>
+          <input id="confirmPassword" type="password" required minLength={6} className="input"
+                 placeholder="Şifreni tekrar gir"
+                 value={form.confirmPassword} onChange={set('confirmPassword')} />
+        </div>
         {form.role === 'OGRENCI' && (
           <div>
             <label htmlFor="university" className="label">Üniversite <span className="text-muted">(isteğe bağlı)</span></label>
-            <input id="university" className="input" placeholder="İstanbul Teknik Üniversitesi"
+            <input id="university" className="input" placeholder="İzmir Yüksek Teknoloji Enstitüsü (İYTE)"
                    value={form.university} onChange={set('university')} />
           </div>
         )}
@@ -88,6 +100,28 @@ export default function RegisterPage() {
           <label htmlFor="phone" className="label">Telefon <span className="text-muted">(isteğe bağlı)</span></label>
           <input id="phone" className="input" placeholder="05xx xxx xx xx"
                  value={form.phone} onChange={set('phone')} />
+        </div>
+
+        <div className="flex items-start gap-3 pt-1">
+          <input
+            id="acceptedTerms"
+            type="checkbox"
+            required
+            checked={acceptedTerms}
+            onChange={(e) => setAcceptedTerms(e.target.checked)}
+            className="mt-0.5 h-4 w-4 shrink-0 cursor-pointer rounded border-line text-brand
+                       accent-brand focus:ring-1 focus:ring-ink"
+          />
+          <label htmlFor="acceptedTerms" className="cursor-pointer text-sm leading-6 text-muted">
+            <Link to="/kullanici-sozlesmesi" target="_blank" className="text-brand hover:underline">
+              Kullanıcı Sözleşmesi
+            </Link>
+            &rsquo;ni ve{' '}
+            <Link to="/kvkk" target="_blank" className="text-brand hover:underline">
+              KVKK Aydınlatma Metni
+            </Link>
+            &rsquo;ni okudum, kabul ediyorum.
+          </label>
         </div>
 
         <button type="submit" className="btn-primary w-full" disabled={submitting}>

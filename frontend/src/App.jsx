@@ -9,6 +9,8 @@ import RegisterPage from './pages/RegisterPage.jsx';
 import ApplicationsPage from './pages/ApplicationsPage.jsx';
 import ChatPage from './pages/ChatPage.jsx';
 import ProfilePage from './pages/ProfilePage.jsx';
+import KVKKPage from './pages/KVKKPage.jsx';
+import TermsPage from './pages/TermsPage.jsx';
 
 export default function App() {
   return (
@@ -20,6 +22,8 @@ export default function App() {
         <Route path="/giris" element={<LoginPage />} />
         <Route path="/kayit" element={<RegisterPage />} />
         <Route path="/profil/:userId" element={<ProfilePage />} />
+        <Route path="/kvkk" element={<KVKKPage />} />
+        <Route path="/kullanici-sozlesmesi" element={<TermsPage />} />
         <Route
           path="/ilan-ver"
           element={<ProtectedRoute><CreateListingPage /></ProtectedRoute>}
