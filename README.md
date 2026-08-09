@@ -4,8 +4,6 @@
 
 A listings platform for students and landlords around İzmir Institute of Technology: rental homes, rooms, roommate matching, and second-hand furniture — the three things every student needs within the same two weeks of the year.
 
-> 🇹🇷 Türkçe için: [README.tr.md](README.tr.md)
-
 ---
 
 ## 🎯 Why This Exists
